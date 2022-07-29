@@ -1,17 +1,25 @@
 autoscaling.config
 - aws:autoscaling:launchconfiguration
-> * Deprecated InstanceType property used (R) remove it
-> * Missing SecurityGroups (R) Provide a custom security group instead of using default SG.
-> * Missing RootVolumeType (R) Provide gp3 value instead of default gp2.
-> * Missing RootVolumeSize (Q) Is 8 GB root volume enough?
-> * Missing IamInstanceProfile. (R) Add aws-elasticbeanstalk-ec2-role
-> * Missing SSH key name. (R) Add aws-eb
-> * Missing MonitoringInterval. (R) Add 5 minute or 1 minute for enhanced monitoring. detailed monitroing will cost more money
-> * The SSHSourceRestriction is open to public. (R) Restrict the source IP.
+> * Deprecated InstanceType property used 
+> > * (R) remove it
+> * Missing SecurityGroups 
+> > * (R) Provide a custom security group instead of using default SG.
+> * Missing RootVolumeType 
+> > * (R) Provide gp3 value instead of default gp2.
+> * Missing RootVolumeSize 
+> > * (Q) Is 8 GB root volume enough?
+> * Missing IamInstanceProfile. 
+> > * (R) Add aws-elasticbeanstalk-ec2-role
+> * Missing SSH key name. 
+> > * (R) Add aws-eb
+> * Missing MonitoringInterval. 
+> > * (R) Add 5 minute or 1 minute for enhanced monitoring. detailed monitroing will cost more money
+> * The SSHSourceRestriction is open to public. 
+> > * (R) Restrict the source IP.
 
 - aws:autoscaling:trigger (Alarm)
-•	An alarm is triggered to invoke scaling policy if the average CPU is less than 15 (scale in) and more than 25 (scale out).
-•	(R) the alarm is triggered for every minute, which increase noise. The EC2 does not have detailed monitoring and metrics are pushed for every 5 min. The alarm should be configured to trigger when 2 out of 3 is breached. In the application it would be 15 min, since we do not have per minute metrics.
+> * An alarm is triggered to invoke scaling policy if the average CPU is less than 15 (scale in) and more than 25 (scale out).
+> > * (R) the alarm is triggered for every minute, which increase noise. The EC2 does not have detailed monitoring and metrics are pushed for every 5 min. The alarm should be configured to trigger when 2 out of 3 is breached. In the application it would be 15 min, since we do not have per minute metrics.
 - aws:autoscaling:asg
 •	Cooldown property is set to 1 min. (R) 1 min may be too low to see the scaling changes. Suggest to set the time required for AWS to start an instance and application. Do not have the metrics on how much time required for the application start. The deployment policy set the time out to 4 min, which the time required for application to start.
 - aws:autoscaling:updatepolicy:rollingupdate
