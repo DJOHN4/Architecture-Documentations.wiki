@@ -1,7 +1,9 @@
 Welcome to the Architecture-Documentations wiki!
 
 autoscaling.config
+
 - aws:autoscaling:launchconfiguration
+
 •	Deprecated InstanceType property used (R) remove it
 •	Missing SecurityGroups (R) Provide a custom security group instead of using default SG.
 •	Missing RootVolumeType (R) Provide gp3 value instead of default gp2.
