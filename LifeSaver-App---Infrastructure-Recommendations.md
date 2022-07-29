@@ -1,15 +1,13 @@
-Welcome to the Architecture-Documentations wiki!
-
 autoscaling.config
 - aws:autoscaling:launchconfiguration
-* Deprecated InstanceType property used (R) remove it
-* Missing SecurityGroups (R) Provide a custom security group instead of using default SG.
-* Missing RootVolumeType (R) Provide gp3 value instead of default gp2.
-* Missing RootVolumeSize (Q) Is 8 GB root volume enough?
-* Missing IamInstanceProfile. (R) Add aws-elasticbeanstalk-ec2-role
-* Missing SSH key name. (R) Add aws-eb
-* Missing MonitoringInterval. (R) Add 5 minute or 1 minute for enhanced monitoring. detailed monitroing will cost more money
-* The SSHSourceRestriction is open to public. (R) Restrict the source IP.
+> * Deprecated InstanceType property used (R) remove it
+> * Missing SecurityGroups (R) Provide a custom security group instead of using default SG.
+> * Missing RootVolumeType (R) Provide gp3 value instead of default gp2.
+> * Missing RootVolumeSize (Q) Is 8 GB root volume enough?
+> * Missing IamInstanceProfile. (R) Add aws-elasticbeanstalk-ec2-role
+> * Missing SSH key name. (R) Add aws-eb
+> * Missing MonitoringInterval. (R) Add 5 minute or 1 minute for enhanced monitoring. detailed monitroing will cost more money
+> * The SSHSourceRestriction is open to public. (R) Restrict the source IP.
 
 - aws:autoscaling:trigger (Alarm)
 •	An alarm is triggered to invoke scaling policy if the average CPU is less than 15 (scale in) and more than 25 (scale out).
